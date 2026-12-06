@@ -4,6 +4,7 @@ Use this skill whenever the user asks to inspect or change Git state, manage bra
 
 ## Inspect before acting
 
+- Use LocalCoder's `git_command` tool for Git operations. Pass the Git subcommand and arguments as an array, without the leading `git`. Read-only inspection is available directly; state-changing commands require explicit confirmation and run in the workspace's repository only.
 - Confirm the repository root, current branch, upstream, and recent commits before mutating Git state.
 - Inspect both `git status --short --branch` and relevant staged and unstaged diffs. Read untracked files that would be included.
 - Preserve pre-existing staged, unstaged, and untracked changes. Never discard, overwrite, or include them accidentally.

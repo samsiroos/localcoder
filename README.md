@@ -9,7 +9,7 @@ LocalCoder is a private coding assistant for local GGUF models. It runs `llama-s
 - Store reusable skills as Markdown files
 - Ingest text into a persistent local RAG index
 - Chat from the VS Code Activity Bar
-- Agent tools: read, list, search, create/edit, rename, and move files to trash
+- Agent tools: read, list, search, create/edit, rename, and move files to trash; inspect Git state and run approved Git operations
 - Project lifecycle tools for running, building, and publishing .NET, Node.js, React, and Docker projects
 - Open HTTP and HTTPS addresses in VS Code's internal Simple Browser
 - Workspace boundary enforcement and confirmation before writes/deletes
@@ -36,12 +36,12 @@ LocalCoder is a private coding assistant for local GGUF models. It runs `llama-s
 
    ```powershell
    npm run package:extension
-   code --install-extension vscode-extension/localcoder-0.14.6.vsix
+   code --install-extension vscode-extension/localcoder-0.15.1.vsix --force
    ```
 
 Open the LocalCoder icon in the Activity Bar and start chatting.
 
-On Windows, `start-localcoder.bat` downloads the default Qwen2.5-Coder 1.5B GGUF into `models` on first run if it is missing, configures it as the startup model, and loads it if the LocalCoder service is already running. This initial download requires an internet connection.
+On Windows, `start-localcoder.bat` asks whether to use Qwen2.5-Coder 1.5B or 3B Instruct Q4_K_M. It checks for the selected GGUF under `models`, downloads only that model when missing, configures it as the startup model, and loads it even when the LocalCoder service is already running. The first download of each model requires an internet connection. The 3B Q4_K_M file is approximately 1.93 GB.
 
 ## Install on another Windows computer
 
@@ -52,7 +52,7 @@ Copy the complete `localcoder` folder to the other computer. The folder must inc
 3. Keep its console window open, open any project folder in VS Code, and select LocalCoder in the Activity Bar.
 4. Run `stop-localcoder.bat` to unload the model and stop the local service.
 
-If the default GGUF is missing, `start-localcoder.bat` downloads it into `models` before starting the service. It configures that GGUF as the startup model and loads it when the service is already running. The first download requires internet access; later runs use the local copy. The llama.cpp and GGUF paths are relative to the application directory, so the copied folder can live anywhere.
+After model selection, `start-localcoder.bat` downloads the selected GGUF into `models` only when it is missing. It configures that GGUF as the startup model and loads it when the service is already running. Later runs reuse the local copy. The llama.cpp and GGUF paths are relative to the application directory, so the copied folder can live anywhere.
 
 ## Project details and skills
 
@@ -93,6 +93,12 @@ Invoke-RestMethod -Method Post -ContentType application/json `
 ```
 
 The RAG implementation is intentionally dependency-free and uses lexical relevance. It is fast for code and documentation and can later be replaced with llama.cpp embeddings plus a vector database without changing the extension API.
+
+## Cloud AI in VS Code
+
+Open the gear in the LocalCoder chat toolbar to add one or more OpenAI-compatible services. Enter a service name, HTTPS API base URL (including the provider's API path, such as `/v1`), model ID, and an API key if required. Each workspace saves its own service profiles and selection. API keys are stored in VS Code SecretStorage.
+
+Use the toolbar selector to choose **Local** or a saved **Cloud** service. Cloud mode sends conversation history and relevant workspace context to that service over its Chat Completions API and can run without the local model server. The local service's RAG index is used in Local mode only.
 
 ## HTTP endpoints
 

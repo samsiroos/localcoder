@@ -1,8 +1,8 @@
 {
   "name": "localcoder",
   "displayName": "LocalCoder",
-  "description": "Private GGUF coding agent powered by llama.cpp — created by pwaapps.com",
-  "version": "0.14.6",
+  "description": "A local-first VS Code coding agent for GGUF and cloud AI. Read and edit workspace files, run Git and project commands, and build apps with confirmation prompts and workspace-scoped safeguards.",
+  "version": "0.15.14",
   "publisher": "Pwaappscom",
   "author": {
     "name": "PWA Apps",
@@ -69,9 +69,10 @@
         },
         "localcoder.agent.maxSteps": {
           "type": "number",
-          "default": 8,
+          "default": 30,
           "minimum": 1,
-          "maximum": 30
+          "maximum": 30,
+          "description": "Maximum model and tool steps per request. Higher values allow multi-file tasks to finish."
         },
         "localcoder.agent.autoApproveEdits": {
           "type": "boolean",
@@ -87,10 +88,14 @@
     }
   },
   "scripts": {
+    "test": "node --test",
     "package": "npx @vscode/vsce package --no-rewrite-relative-links"
   },
   "license": "MIT",
   "dependencies": {
     "playwright-core": "^1.64.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
   }
 }

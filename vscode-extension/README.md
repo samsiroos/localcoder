@@ -14,7 +14,7 @@ LocalCoder runs GGUF coding models through llama.cpp and works directly with the
 ## Features
 
 - Read, search, create, update, rename, and delete workspace files with safety checks.
-- Read, search, create, and update files in the LocalCoder installation's `tools` folder.
+- Inspect Git status, diffs, history, and branches; state-changing Git commands require confirmation and are limited to repositories inside the open workspace.
 - Require confirmation before file changes, application execution, browser actions, API mutations, and downloads.
 - Run, build, and publish .NET, Node.js, React, and Docker projects.
 - Preview workspace HTML files in VS Code's internal browser.
@@ -40,10 +40,13 @@ Build this .NET project and report any errors.
 Capture mobile and desktop screenshots of https://pwaapps.com.
 ```
 
+## Troubleshooting cloud responses
+
+Open **View > Output** and select **LocalCoder** to inspect cloud request and response diagnostics. They include message roles and lengths, HTTP status, response fields, finish reasons, and tool-call function names, but omit prompt text, API keys, and tool arguments. Supported cloud function calls are passed through LocalCoder's normal tool validation and approval flow. The provider's `list_dir`, `list_directory`, `list_directory_contents`, and `workspace_tree` calls are normalized to LocalCoder's workspace-restricted `list_files` tool; namespaced `git-workflow:git_status` calls map to the approved Git status tool. Tool calls are executed even when a provider includes accompanying message text.
+
 ## Safety and privacy
 
-- File tools are restricted to the open workspace, with read/search/create/update access to the LocalCoder installation's `tools` folder.
-- The `tools` folder exception does not allow rename or delete operations outside the open workspace.
+- All agent file tools are restricted to the open workspace. The LocalCoder installation and extension folders are not an exception.
 - Existing files are read before updates, renames, or deletions.
 - Deleted files use the operating-system trash when supported.
 - External mutations and downloads require confirmation.
